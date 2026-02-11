@@ -1,0 +1,340 @@
+html,
+body{
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+:root{
+  --bg:#060b14;
+  --card: rgba(12, 18, 34, 0.72);
+  --stroke: rgba(255,255,255,0.10);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.62);
+  --neon:#40ff6a; /* griddy fosfor */
+  --neon2:#2de8ff;
+}
+
+.page{
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 15% 10%, rgba(64,255,106,0.18), transparent 55%),
+              radial-gradient(1000px 500px at 85% 0%, rgba(45,232,255,0.14), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  padding: 28px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  box-sizing: border-box;
+}
+
+.bgGlow{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  /* viewport’u kesin kilitle */
+  width: 100%;
+  height: 100%;
+
+  /* taşmayı gerçekten kes */
+  overflow: hidden;
+  clip-path: inset(0);
+}
+
+.bgGlow::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(64,255,106,0.10), transparent 40%),
+    radial-gradient(circle at 70% 10%, rgba(45,232,255,0.08), transparent 35%);
+  filter: blur(24px);
+}
+
+
+.header{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 980px;
+  margin: 0 auto 18px auto;
+}
+
+.badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,0.04);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.h1{
+  margin: 10px 0 6px 0;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.sub{
+  margin: 0;
+  color: var(--muted);
+}
+
+.controls{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.select{
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--stroke);
+  color: var(--text);
+  outline: none;
+}
+
+.btn{
+  min-width: 120px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .08s ease, border-color .2s ease, background .2s ease;
+}
+.btn:hover{ transform: translateY(-1px); border-color: rgba(64,255,106,0.35); }
+.btn:active{ transform: translateY(0px); }
+
+.btn:disabled{
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.primary{
+  background: linear-gradient(180deg, rgba(64,255,106,0.22), rgba(64,255,106,0.10));
+  border-color: rgba(64,255,106,0.35);
+  box-shadow: 0 0 0 2px rgba(64,255,106,0.08) inset;
+}
+.ghost{
+  background: rgba(255,255,255,0.03);
+}
+
+.grid{
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card{
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  backdrop-filter: blur(10px);
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* ✅ Logo odaklı kart */
+.logoCard{
+  height: 260px;        /* SABİT */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px;
+  box-sizing: border-box; /* layout kaymasın */
+}
+
+
+.logoLabel{
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+  text-align: center;
+  letter-spacing: 0.3px;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+/* ✅ Logo boyutu büyüdü */
+.iconImg{
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: block;
+
+  /* neon hissi */
+  filter: drop-shadow(0 0 18px rgba(64,255,106,0.18));
+}
+
+
+.iconEmoji{
+  font-size: 64px;
+  line-height: 1;
+}
+
+/* ✅ Slot hissi: inner-only rotate (no card movement) */
+@keyframes reelJitter {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+  100% { transform: rotate(-2deg); }
+}
+
+.spinWrap{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinWrap.spinning{
+  animation: reelJitter 0.14s ease-in-out infinite;
+  filter: blur(0.5px) drop-shadow(0 0 18px rgba(64,255,106,0.20));
+}
+
+/* spin sırasında yazı hafif soluk/oyun hissi */
+.logoCard .spinWrap.spinning + .logoLabel{
+  opacity: 0.75;
+  transform: translateY(1px);
+}
+
+.footer{
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 18px auto 0 auto;
+  display: flex;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dot{ opacity: .5; }
+
+/* ✅ Toast */
+.toast{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 5;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(64,255,106,0.28);
+  background: rgba(6, 11, 20, 0.78);
+  backdrop-filter: blur(10px);
+  color: rgba(255,255,255,0.92);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.40), 0 0 24px rgba(64,255,106,0.14);
+  transform: translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+  font-weight: 700;
+}
+
+.toast.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px){
+  .grid{ grid-template-columns: 1fr; }
+  .header{ align-items: flex-start; flex-direction: column; }
+}
+/* =========================
+   TEXT ICON (iconsuz kriterler)
+========================= */
+
+/* =========================
+   TEXT ICON (iconsuz kriterler) – taşma yok
+========================= */
+
+.textIcon{
+  width: 180px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+
+  text-align: center;
+  line-height: 1.0;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* TEK HARF */
+.textIcon.single{
+  font-size: 120px;
+  font-weight: 1000;
+  transform: translateY(6px);
+}
+
+/* KISA TEXT */
+.textIcon.short{
+  font-size: 78px;
+  font-weight: 950;
+}
+
+/* UZUN TEXT */
+.textIcon.long{
+  font-size: 54px;
+  font-weight: 950;
+}
+
+
+/* SOL → NEON YEŞİL */
+.textIcon.left{
+  color: #a7fe02;
+  text-shadow:
+    0 0 12px rgba(167,254,2,0.45),
+    0 0 28px rgba(167,254,2,0.25);
+}
+
+/* SAĞ → TURUNCU */
+.textIcon.right{
+  color: #dc8e1e;
+  text-shadow:
+    0 0 12px rgba(220,142,30,0.45),
+    0 0 28px rgba(220,142,30,0.25);
+}
+
+
+/* =========================
+   LOGO ALT YAZI RENK KURALI
+========================= */
+
+.logoLabel.left{
+  color: #a7fe02;
+}
+
+.logoLabel.right{
+  color: #dc8e1e;
+}
